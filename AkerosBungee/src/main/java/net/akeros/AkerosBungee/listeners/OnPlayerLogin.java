@@ -1,13 +1,11 @@
 package net.akeros.AkerosBungee.listeners;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import net.akeros.AkerosBungee.Main;
 import net.akeros.AkerosBungee.Utils;
 import net.md_5.bungee.api.ChatColor;
 import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.connection.PendingConnection;
 import net.md_5.bungee.api.event.LoginEvent;
 import net.md_5.bungee.api.plugin.Listener;
@@ -22,7 +20,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class PlayerLoginEvent implements Listener {
+public class OnPlayerLogin implements Listener {
     @EventHandler
     public void onPlayerLogin(LoginEvent e) {
         String ip = e.getConnection().getAddress().getAddress().getHostAddress();

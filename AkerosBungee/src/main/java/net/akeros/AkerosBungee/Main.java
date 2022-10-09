@@ -5,8 +5,8 @@ import net.akeros.AkerosBungee.commands.Queue;
 import net.akeros.AkerosBungee.commands.UnwhitelistIp;
 import net.akeros.AkerosBungee.commands.WhitelistIp;
 import net.akeros.AkerosBungee.listeners.OnPluginMessage;
-import net.akeros.AkerosBungee.listeners.PlayerLoginEvent;
-import net.luckperms.api.LuckPerms;
+import net.akeros.AkerosBungee.listeners.OnPlayerLogin;
+import net.akeros.AkerosBungee.listeners.OnServerKick;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Plugin;
@@ -30,8 +30,9 @@ public class Main extends Plugin {
         ProxyServer.getInstance().getPluginManager().registerCommand(this, new Lobby());
 
         // Register Listeners
-        getProxy().getPluginManager().registerListener(this, new PlayerLoginEvent());
+        getProxy().getPluginManager().registerListener(this, new OnPlayerLogin());
         getProxy().getPluginManager().registerListener(this, new OnPluginMessage());
+        getProxy().getPluginManager().registerListener(this, new OnServerKick());
 
         getProxy().registerChannel("BungeeCord");
 
