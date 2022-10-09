@@ -1,0 +1,7 @@
+name: AkerosLobby
+main: net.akeros.AkerosLobby.Main
+version: 1
+commands:
+  lobbyqueue:
+    usage: /lobbyqueue <game>
+    description: Queue a Game

@@ -1,0 +1,23 @@
+name: AkerosBungee
+main: net.akeros.AkerosBungee.Main
+version: 1
+author: OffensivelyKind
+depend:
+  - LuckPerms
+commands:
+  whitelistip:
+    usage: /whitelistip
+    description: Staff Only
+  unwhitelistip:
+    usage: /unwhitelistip
+    description: Staff Only
+  queue:
+    usage: /queue
+    description: Queue a Game
+  lobby:
+    usage: /lobby [name]
+    description: Go to the Lobby
+    aliases:
+      - l
+      - spawn
+      - hub
