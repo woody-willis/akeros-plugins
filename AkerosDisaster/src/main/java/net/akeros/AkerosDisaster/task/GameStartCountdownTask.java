@@ -19,7 +19,7 @@ public class GameStartCountdownTask extends BukkitRunnable {
         timeLeft--;
         if (timeLeft <= 0) {
             cancel();
-            gameManager.setGameState(GameState.ACTIVE);
+            gameManager.setGameState(GameState.PREDISASTER);
             return;
         }
     }

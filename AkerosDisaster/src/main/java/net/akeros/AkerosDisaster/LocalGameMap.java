@@ -1,11 +1,15 @@
 package net.akeros.AkerosDisaster;
 
 import org.bukkit.Bukkit;
+import org.bukkit.Difficulty;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
-import org.bukkit.util.FileUtil;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class LocalGameMap implements GameMap {
     private final File sourceWorldFolder;
@@ -29,6 +33,7 @@ public class LocalGameMap implements GameMap {
     @Override
     public boolean load() {
         if (isLoaded()) return true;
+        long startMillis = System.currentTimeMillis();
 
         this.activeWorldFolder = new File(
                 Bukkit.getWorldContainer().getParentFile(),
@@ -36,7 +41,7 @@ public class LocalGameMap implements GameMap {
         );
 
         try {
-            FileUtil.copy(sourceWorldFolder, activeWorldFolder);
+            copyDirectory(sourceWorldFolder.getAbsolutePath(), activeWorldFolder.getAbsolutePath());
         } catch (Exception e) {
             Bukkit.getLogger().severe("Failed to load GameMap from source folder " + sourceWorldFolder.getAbsolutePath());
             e.printStackTrace();
@@ -47,17 +52,36 @@ public class LocalGameMap implements GameMap {
                 new WorldCreator(activeWorldFolder.getName())
         );
 
+        if (bukkitWorld != null) this.bukkitWorld.setKeepSpawnInMemory(false);
         if (bukkitWorld != null) this.bukkitWorld.setAutoSave(false);
+        if (bukkitWorld != null) this.bukkitWorld.setDifficulty(Difficulty.PEACEFUL);
+        System.out.println("Loaded GameMap " + sourceWorldFolder.getName() + " in " + (System.currentTimeMillis() - startMillis) + "ms");
         return isLoaded();
+    }
+
+    private static void copyDirectory(String sourceDirectoryLocation, String destinationDirectoryLocation)
+            throws IOException {
+        Files.walk(Paths.get(sourceDirectoryLocation))
+                .forEach(source -> {
+                    Path destination = Paths.get(destinationDirectoryLocation, source.toString()
+                            .substring(sourceDirectoryLocation.length()));
+                    try {
+                        Files.copy(source, destination);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
     }
 
     @Override
     public void unload() {
+        long startMillis = System.currentTimeMillis();
         if (bukkitWorld != null) Bukkit.unloadWorld(bukkitWorld, false);
         if (activeWorldFolder != null) deleteFile(activeWorldFolder);
 
         bukkitWorld = null;
         activeWorldFolder = null;
+        System.out.println("Unloaded GameMap " + sourceWorldFolder.getName() + " in " + (System.currentTimeMillis() - startMillis) + "ms");
     }
 
     @Override

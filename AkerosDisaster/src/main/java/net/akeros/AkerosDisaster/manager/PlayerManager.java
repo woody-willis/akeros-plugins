@@ -1,13 +1,24 @@
 package net.akeros.AkerosDisaster.manager;
 
+import net.akeros.AkerosDisaster.Main;
+import net.akeros.AkerosDisaster.Utils;
 import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
 
 public class PlayerManager {
 
-    private GameManager gameManager;
+    private final GameManager gameManager;
 
     public PlayerManager(GameManager gameManager) {
         this.gameManager = gameManager;
+    }
+
+    public void kickAllPlayers() {
+        ArrayList<Player> allPlayersClone = new ArrayList<>(gameManager.allPlayers);
+        for (Player player : allPlayersClone) {
+            Utils.connectPlayerToLobby(player, gameManager.getPlugin());
+        }
     }
 
     public void givePlayerItems() {
