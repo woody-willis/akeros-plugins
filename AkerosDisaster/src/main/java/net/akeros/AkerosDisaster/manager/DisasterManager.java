@@ -19,7 +19,7 @@ public class DisasterManager {
             case FLOOD:
                 gameManager.getGameMap().getWorld().setStorm(true);
                 disasterTask = new WaterLevelIncreaseTask(gameManager);
-                disasterTask.runTaskTimer(gameManager.getPlugin(), 0, 20 * 10);
+                disasterTask.runTaskTimer(gameManager.getPlugin(), 0, 20 * 4);
                 break;
             case ACID_RAIN:
                 gameManager.getGameMap().getWorld().setStorm(true);
